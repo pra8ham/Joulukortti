@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyvää Joulua!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e9f0ee; --ink:#1d2b27; --muted:#4a5c56; --card:#fbfdfc; --spruce:#1f4a40; --berry:#b3263e; --line:#c9d8d3; --gold:#c9a24a;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14201d;--ink:#eef4f1;--muted:#b4c4bd;--card:#1d2f2a;--spruce:#2f6b5c;--berry:#e0536a;--line:#34504a;--gold:#d8b45e}
+}
+:root[data-theme="dark"]{--bg:#14201d;--ink:#eef4f1;--muted:#b4c4bd;--card:#1d2f2a;--spruce:#2f6b5c;--berry:#e0536a;--line:#34504a;--gold:#d8b45e}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.2rem;line-height:1.6;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:520px}
+.gift{display:block;width:100%;border:0;background:var(--spruce);color:#fff;border-radius:14px;padding:0;cursor:pointer;position:relative;overflow:hidden;min-height:300px;font:inherit}
+.gift::before,.gift::after{content:"";position:absolute;background:var(--berry)}
+.gift::before{left:50%;top:0;bottom:0;width:44px;transform:translateX(-50%)}
+.gift::after{top:50%;left:0;right:0;height:44px;transform:translateY(-50%)}
+.gift span{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);color:var(--ink);font-family:var(--serif);font-weight:700;font-size:1.4rem;padding:14px 22px;border-radius:999px;border:2px solid var(--gold);white-space:nowrap}
+.gift:focus-visible,.again:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.card{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 26px;border-top:10px solid var(--berry)}
+.card.open{display:block;animation:unfold .5s ease-out}
+@keyframes unfold{from{opacity:0;transform:scaleY(.92);transform-origin:top}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card.open{animation:none}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.15;margin:0 0 6px;color:var(--spruce)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:var(--ink)}}
+:root[data-theme="dark"] h1{color:var(--ink)}
+.to{font-family:var(--serif);font-size:1.3rem;margin:0 0 20px;color:var(--muted)}
+p{margin:0 0 16px}
+.count{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:22px 0}
+.count b{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--berry)}
+.count div{font-weight:600}
+ul{margin:0 0 20px;padding-left:1.2em}
+li{margin-bottom:6px}
+.sign{font-family:var(--serif);font-size:1.4rem;margin:24px 0 0}
+.again{margin-top:22px;background:none;border:0;color:var(--muted);font:inherit;font-size:1rem;text-decoration:underline;cursor:pointer;padding:6px 0}
+</style>
+</head>
+<body>
+<main>
+  <button class="gift" id="gift" type="button" aria-controls="card"><span>Avaa lahja</span></button>
+
+  <article class="card" id="card" aria-live="polite">
+    <h1>Hyvää Joulua!</h1>
+    <p class="to">Mumille ja Ukille</p>
+    <p>Tämä lahjakortti on digiapua kotiin. Tulen luoksenne auttamaan puhelimen, television, kannettavan tai minkä tahansa muun älylaitteen kanssa. Jos en pääse käymään, autan etänä. Opetellaan rauhassa ja teidän tahdissa. Te painelette itse, minä opastan.</p>
+    <div class="count"><b aria-hidden="true">∞</b><div>digiapukäyntiä. Ei kertarajaa, apua aina kun tarvitaan.</div></div>
+    <p>Valitaan yhdessä asiat, jotka oikeasti tökkivät. Esimerkiksi:</p>
+    <ul>
+      <li>tv, kannettava, puhelin tai mikä vaan älylaite, joka tökkii</li>
+      <li>videopuhelut ja viestit</li>
+      <li>kuvien katselu ja jakaminen</li>
+      <li>huijausviestien ja puheluiden tunnistaminen</li>
+    </ul>
+    <p>Soittakaa milloin vaan, niin sovitaan aika. Olette aina ensimmäisinä jonossa, eikä jonotusnumeroa tarvitse ottaa.</p>
+    <p class="sign">Rakkaudella, Arwaz</p>
+    <button class="again" id="again" type="button">Sulje kortti</button>
+  </article>
+</main>
+<script>
+(function(){
+  var gift=document.getElementById('gift'),card=document.getElementById('card'),again=document.getElementById('again');
+  gift.addEventListener('click',function(){gift.style.display='none';card.classList.add('open');card.scrollIntoView({block:'start'});});
+  again.addEventListener('click',function(){card.classList.remove('open');gift.style.display='block';gift.focus();});
+})();
+</script>
+</body>
+</html>
